@@ -1,4 +1,5 @@
 """Environment-backed service configuration."""
+
 from functools import lru_cache
 from typing import Literal
 
@@ -18,6 +19,8 @@ class Settings(BaseSettings):
     oidc_issuer: str = ""
     oidc_jwks_url: str = ""
     oidc_audience: str = ""
+    # Identity service
+    identity_service_url: str = "http://tbd-identity-service.tbd.svc.cluster.local:8000"
 
     # Dapr pub/sub. Outbox rows are committed with macro data, then relayed separately.
     events_backend: Literal["dapr", "log"] = "dapr"
@@ -33,7 +36,9 @@ class Settings(BaseSettings):
             if not self.auth_enabled:
                 raise ValueError("AUTH_ENABLED must be true outside development/test")
             if not (self.oidc_issuer and self.oidc_jwks_url and self.oidc_audience):
-                raise ValueError("OIDC_ISSUER, OIDC_JWKS_URL and OIDC_AUDIENCE are required outside development/test")
+                raise ValueError(
+                    "OIDC_ISSUER, OIDC_JWKS_URL and OIDC_AUDIENCE are required outside development/test"
+                )
         return self
 
 
